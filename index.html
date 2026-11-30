@@ -1,647 +1,403 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@Elfat</title>
-  <link rel="icon" href="assets/sm64-mario.gif" type="image/gif">
-  <link rel="stylesheet" href="style.css?v=mobile-privacy-1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elfat</title>
+    <link id="site-favicon" rel="icon" type="image/gif" href="Assets/mario.gif">
+    <script src="Assets/Favicon/animate.js?v=1" defer></script>
+    <script src="Assets/Favicon/title.js?v=2" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,100..1000;1,100..1000&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="Assets/vendor/highlight/github-dark.min.css">
+    <link rel="stylesheet" href="styles.css?v=mobile-header-scroll-1">
+    <link rel="stylesheet" href="Lab/Core/lab.css?v=line-gutter-2">
+    <link rel="stylesheet" href="Assets/Video_Player/player.css?v=3">
+    <script src="script.js?v=cleaner-2" defer></script>
+    <script src="Assets/vendor/highlight/highlight.min.js" defer></script>
+    <script src="Assets/vendor/highlight/lua.min.js" defer></script>
+    <script src="Assets/vendor/highlight/dos.min.js" defer></script>
+    <script src="Lab/Core/batch.js?v=1" defer></script>
+    <script src="Assets/vendor/highlight/powershell.min.js" defer></script>
+    <script src="Lab/Core/shared.js?v=repo-icon-1" defer></script>
+    <script src="Lab/Core/index.js?v=hide-test-1" defer></script>
+    <script src="Assets/Video_Player/player.js?v=3" defer></script>
 </head>
+
 <body>
-  <video class="site-background-video" autoplay muted loop playsinline preload="auto" poster="assets/backgrounds/nevermore-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture data-force-muted>
-    <source src="assets/backgrounds/nevermore-web.mp4" type="video/mp4">
-  </video>
-  <audio id="backgroundMusic" autoplay loop preload="metadata">
-    <source src="assets/musica.m4a" type="audio/mp4">
-  </audio>
-
-  <header class="site-header">
-    <div class="nav-shell">
-      <nav class="glass-tabs" aria-label="Main navigation">
-        <a class="brand" href="#" aria-label="Elfat home">elfat<span>.ch</span></a>
-
-        <div class="tab-list">
-          <span class="active-pill" aria-hidden="true"></span>
-
-          <button class="tab is-active" type="button" data-tab="home" aria-pressed="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true" class="bi bi-house" viewBox="0 0 16 16"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/></svg>
-            <span>Home</span>
-          </button>
-
-          <button class="tab" type="button" data-tab="about" aria-pressed="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true" class="bi bi-person" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/></svg>
-            <span>About</span>
-          </button>
-
-          <button class="tab" type="button" data-tab="projects" aria-pressed="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true" class="bi bi-grid-1x2" viewBox="0 0 16 16"><path d="M6 1H1v14h5zm9 0h-5v5h5zm0 9v5h-5v-5zM0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zm1 8a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1z"/></svg>
-            <span>Projects</span>
-          </button>
-
-          <button class="tab" type="button" data-tab="privacy" aria-pressed="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true" class="bi bi-shield-lock" viewBox="0 0 16 16"><path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/><path d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415"/></svg>
-            <span>Privacy</span>
-          </button>
-        </div>
-      </nav>
-
-      <div class="language-menu" data-language-menu>
-        <button class="language-button" type="button" aria-haspopup="listbox" aria-expanded="false">
-          <img src="assets/icons/globe2.svg" alt="">
-          <span>GB</span>
-        </button>
-
-        <div class="language-dropdown" role="listbox">
-          <p>Languages</p>
-          <a class="language-option is-active" href="index.html">
-            <span>GB</span>
-            <strong>English</strong>
-            <img class="language-check-icon" src="assets/icons/check-lg.svg" alt="">
-          </a>
-          <a class="language-option" href="index_it.html">
-            <span>IT</span>
-            <strong>Italiano</strong>
-          </a>
-          <a class="language-option" href="index_de.html">
-            <span>DE</span>
-            <strong>Deutsch</strong>
-          </a>
-        </div>
-      </div>
-      <button class="music-toggle" type="button" aria-label="Play music" aria-pressed="false" data-play-label="Play music" data-pause-label="Pause music">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
-          <path class="volume-on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
-          <path class="volume-off" d="m16 9 6 6m0-6-6 6"/>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <main class="screen">
-    <section class="panel is-visible" data-panel="home">
-      <div class="profile-avatar" aria-label="Elfat profile picture">
-        <img src="assets/logo.gif" alt="Elfat">
-      </div>
-
-      <h1 class="home-title" data-glitch-title data-final-title="Hello, i'm Elfat.">Hello, i'm <span>Elfat</span>.</h1>
-      <p class="home-description" data-typewriter data-text="I am a self-taught software developer with experience in various programming languages and technologies. I developed my skills independently by building projects, experimenting, and solving problems. I specialize in database security and business data management, with a strong focus on privacy protection, regulatory compliance, and defending systems against unauthorized access, data breaches, and cyberattacks. I am committed to writing clean, reliable code and adapting quickly to new tools and technologies."></p>
-
-      <div class="accounts">
-        <h2>Other accounts</h2>
-
-        <div class="account-grid">
-          <a class="account-card" href="https://discord.com/users/1055927726994899144" target="_blank" rel="noopener noreferrer">
-            <img src="assets/icons/discord.svg" alt="" class="account-icon">
-            <span>
-              <small>Discord</small>
-              _yomino
-            </span>
-          </a>
-
-          <a class="account-card" href="https://www.codecademy.com/profiles/_yomino" target="_blank" rel="noopener noreferrer">
-            <img src="assets/icons/codecademy.svg" alt="" class="account-icon">
-            <span>
-              <small>Codecademy</small>
-              _yomino
-            </span>
-          </a>
-
-          <a class="account-card" href="https://steamcommunity.com/profiles/76561199201072780/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/icons/steam.svg" alt="" class="account-icon">
-            <span>
-              <small>Steam</small>
-              يو يو yomino
-            </span>
-          </a>
-
-          <a class="account-card" href="https://www.youtube.com/@yomino__" target="_blank" rel="noopener noreferrer">
-            <img src="assets/icons/youtube.svg" alt="" class="account-icon">
-            <span>
-              <small>YouTube</small>
-              @yomino__
-            </span>
-          </a>
-
-          <a class="account-card" href="https://psnprofiles.com/p-4xqk17" target="_blank" rel="noopener noreferrer">
-            <img src="assets/icons/playstation.svg" alt="" class="account-icon">
-            <span>
-              <small>PlayStation</small>
-              p-4xqk17
-            </span>
-          </a>
-
-        </div>
-      </div>
-
-    </section>
-
-    <section class="panel" data-panel="about">
-      <div class="about-content">
-        <h1 class="section-title">About me</h1>
-
-        <p data-typewriter>
-          As you probably know, my name is Elfat, though most people
-          online know me as <span>@yomino</span>. I've been into programming,
-          computers, and pretty much anything tech-related for as long as I
-          can remember. I also enjoy playing games and listening to music!
-        </p>
-
-        <p data-typewriter>
-          I have experience with a wide range of programming languages.
-          I focus on building clean and solid projects, learning new tools,
-          and improving by experimenting with real
-          ideas. Beyond software development, I also like exploring
-          systems, security, and the way modern technology works.
-        </p>
-
-        <h2>Tech</h2>
-        <p data-typewriter>
-          A list of programming languages, libraries and frameworks I have
-          experience with.
-        </p>
-
-        <div class="skills">
-          <h3>Technical skills</h3>
-
-          <div class="skills-grid">
-            <article class="skill-card" style="--level: 100%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/html.svg" alt="" class="skill-icon">
-                <strong>HTML</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>100%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 85%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/css3.svg" alt="" class="skill-icon">
-                <strong>CSS</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>85%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 80%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/JS.png" alt="" class="skill-icon">
-                <strong>JavaScript</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>80%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 80%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/Node.js.png" alt="" class="skill-icon">
-                <strong>Node.js</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>80%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 85%">
-              <div class="skill-top">
-                <img src="assets/icons/database.svg" alt="" class="skill-icon">
-                <strong>SQL</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>85%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 60%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/flutter.webp" alt="" class="skill-icon">
-                <strong>Flutter</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>60%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 80%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/lua.webp" alt="" class="skill-icon">
-                <strong>Lua</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>80%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 70%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/LuaU.png" alt="" class="skill-icon">
-                <strong>Luau</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>70%</small>
-            </article>
-
-            <article class="skill-card" style="--level: 20%">
-              <div class="skill-top">
-                <img src="assets/icons/logos-language/CSharp.png" alt="" class="skill-icon">
-                <strong>C#</strong>
-              </div>
-              <div class="skill-bar"><span></span></div>
-              <small>20%</small>
-            </article>
-          </div>
-        </div>
-
-        <section class="certifications" aria-labelledby="certifications-title">
-          <h3 id="certifications-title">Certifications</h3>
-          <div class="certifications-grid">
-            <article class="certificate-card">
-              <span class="certificate-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg>
-              </span>
-              <h4>Cybersecurity for Business</h4>
-            </article>
-            <article class="certificate-card">
-              <span class="certificate-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1-1-9.9 6 6 0 0 1 11.6-1.4A5.7 5.7 0 0 1 18 18H7Z"/></svg>
-              </span>
-              <h4>Intro to Cloud Computing</h4>
-            </article>
-          </div>
+    <main>
+        <section class="profile" id="myself" aria-labelledby="myself-title">
+            <img class="profile-logo" id="profile-logo" alt="Elfat's logo" width="96" height="96" hidden>
+            <h1 id="myself-title">Hi, I'm Elfat.</h1>
+            <p>I'm looking for an IT apprenticeship and enjoy exploring infrastructure and cybersecurity through personal projects. Curious, precise and reliable, I'm open to new ideas and opportunities to collaborate.</p>
+            <div class="profile-links" aria-label="Profiles and contact">
+                <a href="https://discord.com/users/1055927726994899144" target="_blank" rel="noopener noreferrer">
+                    <img src="Assets/icons/discord.svg" width="18" height="18" alt="" aria-hidden="true">
+                    <span>Discord</span>
+                </a>
+                <a href="https://github.com/Elfat-ch" target="_blank" rel="noopener noreferrer">
+                    <img src="Assets/icons/github.svg" width="18" height="18" alt="" aria-hidden="true">
+                    <span>GitHub</span>
+                </a>
+                <a href="mailto:elfat.jonuzi@icloud.com" aria-label="Email Elfat at elfat.jonuzi@icloud.com"
+                    title="elfat.jonuzi@icloud.com">
+                    <img src="Assets/icons/envelope.svg" width="18" height="18" alt="" aria-hidden="true">
+                    <span>Email</span>
+                </a>
+            </div>
         </section>
-
-        <div class="specializations">
-          <h3>Specializations</h3>
-
-          <div class="specializations-grid">
-            <article class="specialization-card">
-              <div class="specialization-heading">
-                <img src="assets/icons/shield.svg" alt="" class="specialization-icon" width="18" height="18">
-                <h4>Security &amp; privacy</h4>
-              </div>
-              <p>Cybersecurity, web security, GDPR compliance and client data protection.</p>
-            </article>
-            <article class="specialization-card">
-              <div class="specialization-heading">
-                <img src="assets/icons/database.svg" alt="" class="specialization-icon" width="18" height="18">
-                <h4>Databases &amp; data</h4>
-              </div>
-              <p>Data security and management, roles and permissions, processing and analysis.</p>
-            </article>
-            <article class="specialization-card">
-              <div class="specialization-heading">
-                <img src="assets/icons/server.svg" alt="" class="specialization-icon" width="18" height="18">
-                <h4>Servers &amp; hosting</h4>
-              </div>
-              <p>Windows Server, IIS and VPS. SSL/TLS and HTTPS configuration and management.</p>
-            </article>
-            <article class="specialization-card">
-              <div class="specialization-heading">
-                <img src="assets/icons/router.svg" alt="" class="specialization-icon" width="18" height="18">
-                <h4>Networking</h4>
-              </div>
-              <p>Routers, switches, VLANs and IP. Troubleshooting and Cisco Packet Tracer.</p>
-            </article>
-            <article class="specialization-card">
-              <div class="specialization-heading">
-                <img src="assets/icons/cloud.svg" alt="" class="specialization-icon" width="18" height="18">
-                <h4>Cloud &amp; virtualization</h4>
-              </div>
-              <p>Azure, Microsoft 365, Intune, Hyper-V and virtual machines.</p>
-            </article>
-            <article class="specialization-card">
-              <div class="specialization-heading">
-                <img src="assets/icons/code-slash.svg" alt="" class="specialization-icon" width="18" height="18">
-                <h4>Development &amp; tools</h4>
-              </div>
-              <p>RESTful API development and management, Git, GitHub and Cloudflare.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" data-panel="projects">
-      <div class="projects-content">
-        <h1 class="section-title">Projects</h1>
-
-        <div class="projects-grid">
-          <article class="project-card" data-project="hydro-shop" tabindex="0" role="button" aria-label="Open Hydro Shop details">
-            <div class="project-logo">
-              <img src="assets/Projects-logos/hydroshop.webp" alt="Hydro Shop">
+        <section class="about" id="about" aria-labelledby="about-title" hidden>
+            <h1 id="about-title">About</h1>
+            <p class="about-intro">My skills and the tools I work with.</p>
+            <div class="skills-grid">
+                <section class="skill-group">
+                    <h2>Development</h2>
+                    <ul>
+                        <li>HTML, CSS &amp; JavaScript</li>
+                        <li>Flutter</li>
+                    </ul>
+                </section>
+                <section class="skill-group">
+                    <h2>Databases</h2>
+                    <ul>
+                        <li>SQL &amp; MariaDB</li>
+                        <li>Roles &amp; Permissions</li>
+                        <li>Tools: SQL Server Management Studio (SSMS), HeidiSQL</li>
+                    </ul>
+                </section>
+                <section class="skill-group">
+                    <h2>Systems &amp; Cloud</h2>
+                    <ul>
+                        <li>IT Support</li>
+                        <li>Windows Server &amp; VPS</li>
+                        <li>Virtualization: Hyper-V &amp; VMs</li>
+                        <li>Microsoft Cloud: Azure, Microsoft 365 &amp; Intune</li>
+                    </ul>
+                </section>
+                <section class="skill-group">
+                    <h2>Networking</h2>
+                    <ul>
+                        <li>Routers, Switches, VLANs &amp; IP</li>
+                        <li>Network Troubleshooting</li>
+                        <li>Cisco Packet Tracer</li>
+                    </ul>
+                </section>
+                <section class="skill-group">
+                    <h2>Security &amp; Web</h2>
+                    <ul>
+                        <li>Cybersecurity</li>
+                        <li>IIS &amp; Cloudflare</li>
+                        <li>SSL / TLS &amp; HTTPS</li>
+                    </ul>
+                </section>
+                <section class="skill-group">
+                    <h2>Tools &amp; Organization</h2>
+                    <ul>
+                        <li>Git / GitHub</li>
+                        <li>Sourcing &amp; Planning</li>
+                    </ul>
+                </section>
             </div>
-            <div class="project-info">
-              <h2>Hydro Shop</h2>
-              <p data-typewriter>Marketing Collaborator / Owner</p>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="security-net" tabindex="0" role="button" aria-label="Open Security.Net details">
-            <div class="project-logo">
-              <img src="assets/Projects-logos/Logo.webp" alt="Security.Net">
-            </div>
-            <div class="project-info">
-              <h2>Security.Net</h2>
-              <p data-typewriter>Developed by _yomino</p>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="security-technology" tabindex="0" role="button" aria-label="Open Security Technology details">
-            <div class="project-logo">
-              <img src="assets/Projects-logos/TECHNOLOGY.webp" alt="Security Technology">
-            </div>
-            <div class="project-info">
-              <h2>Security Technology</h2>
-              <p data-typewriter>Developed Code</p>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="nexus-shop" tabindex="0" role="button" aria-label="Open Nexus Shop details">
-            <div class="project-logo">
-              <img src="assets/Projects-logos/NexusShop.gif" alt="Nexus Shop">
-            </div>
-            <div class="project-info">
-              <h2>Nexus Shop</h2>
-              <p data-typewriter>Developed by Me / Owner</p>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="nexus-menu" tabindex="0" role="button" aria-label="Open Nexus Menu details">
-            <div class="project-logo">
-              <img src="assets/Projects-logos/NexusMenu.webp" alt="Nexus Menu">
-            </div>
-            <div class="project-info">
-              <h2>Nexus Menu</h2>
-              <p data-typewriter>Developed by Me</p>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="adriatic-studios" tabindex="0" role="button" aria-label="Open Adriatic Studios details">
-            <div class="project-logo">
-              <img src="assets/Projects-logos/noFilter.webp" alt="Adriatic Studios">
-            </div>
-            <div class="project-info">
-              <h2>Adriatic Studios</h2>
-              <p data-typewriter>AntiCheat Developer</p>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="zenith-project" tabindex="0" role="button" aria-label="Open Zenith Project details">
-            <div class="project-logo">
-              <img src="assets/Projects-logos/Zenith.avif" alt="Zenith Project">
-            </div>
-            <div class="project-info">
-              <h2>Zenith Project</h2>
-              <p data-typewriter>Developed Code & Owner</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="project-gallery">
-          <div class="gallery-heading">
-            <h2>Gallery</h2>
-            <div class="gallery-filter" data-gallery-dropdown>
-              <span>Filter</span>
-              <button class="gallery-filter-button" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span class="gallery-filter-current">
-                  <span class="gallery-filter-logo gallery-filter-logo--all">All</span>
-                  <span>All gallery</span>
-                </span>
-                <img class="gallery-filter-arrow" src="assets/icons/chevron-down.svg" alt="">
-              </button>
-
-              <div class="gallery-filter-menu" role="listbox">
-                <button class="gallery-filter-option is-active" type="button" data-filter="all">
-                  <span class="gallery-filter-logo gallery-filter-logo--all">All</span>
-                  <span>All gallery</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="gallery-grid">
-            <article class="gallery-card" data-project-gallery="hydro-shop">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/hydro-shop-home.png" data-lightbox-title="Hydro Shop" data-lightbox-description="Hydro Shop website">
-                <img src="assets/Projects Gallery/hydro-shop-home.png" alt="Hydro Shop website" loading="lazy">
-              </button>
-              <div class="gallery-caption">
-                <h3>Hydro Shop</h3>
-                <p>Hydro Shop website</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="nexus-shop">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/nexusbanner.gif" data-lightbox-title="Nexus Shop" data-lightbox-description="Developed by Me / Owner">
-                <img src="assets/Projects Gallery/nexusbanner.gif" alt="Nexus Shop">
-              </button>
-              <div class="gallery-caption">
-                <h3>Nexus Shop</h3>
-                <p>Developed by Me / Owner</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="hydro-shop">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/Aggiungi_un_titolo.webp" data-lightbox-title="Hydro Shop" data-lightbox-description="Marketing Collaborator / Owner">
-                <img src="assets/Projects Gallery/Aggiungi_un_titolo.webp" alt="Hydro Shop">
-              </button>
-              <div class="gallery-caption">
-                <h3>Hydro Shop</h3>
-                <p>Marketing Collaborator / Owner</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="security-technology">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/Security_Technology.webp" data-lightbox-title="Security Technology" data-lightbox-description="Main control panel">
-                <img src="assets/Projects Gallery/Security_Technology.webp" alt="Security Technology">
-              </button>
-              <div class="gallery-caption">
-                <h3>Security Technology</h3>
-                <p>Main control panel</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="nexus-menu">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/NexusMenu.webp" data-lightbox-title="Nexus Menu" data-lightbox-description="Developed by Me">
-                <img src="assets/Projects Gallery/NexusMenu.webp" alt="Nexus Menu">
-              </button>
-              <div class="gallery-caption">
-                <h3>Nexus Menu</h3>
-                <p>Developed by Me</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="security-technology">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/Security_Development.webp" data-lightbox-title="Security Technology" data-lightbox-description="Developed Code">
-                <img src="assets/Projects Gallery/Security_Development.webp" alt="Security Development">
-              </button>
-              <div class="gallery-caption">
-                <h3>Security Technology</h3>
-                <p>Developed Code</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="hydro-shop">
-              <div class="gallery-media">
-                <video muted playsinline preload="auto" disablepictureinpicture data-force-muted>
-                  <source src="assets/Projects Gallery/Voices.mp4" type="video/mp4">
-                </video>
-                <div class="video-controls">
-                  <button class="video-toggle" type="button" aria-label="Play video" title="Play">
-                    <img src="assets/icons/play-fill.svg" alt="">
-                  </button>
-                  <button class="video-fullscreen" type="button" aria-label="Fullscreen video" title="Fullscreen">
-                    <img src="assets/icons/fullscreen.svg" alt="">
-                  </button>
+            <section class="courses" aria-labelledby="courses-title">
+                <h2 id="courses-title">Courses</h2>
+                <ul class="course-list">
+                    <li>
+                        <time datetime="2026-06">06.2026</time>
+                        <span>Cybersecurity for Business Course</span>
+                    </li>
+                    <li>
+                        <time datetime="2025-06">06.2025</time>
+                        <span>Intro to Cloud Computing Course</span>
+                    </li>
+                </ul>
+            </section>
+        </section>
+        <section class="projects" id="projects" aria-label="Projects" hidden>
+            <div id="projects-overview">
+                <h1>Projects</h1>
+                <p class="about-intro">A selection of the projects I've worked on.</p>
+                <div class="projects-grid">
+                    <button class="project-card" type="button" aria-controls="hydro-shop-detail"
+                        aria-label="View Hydro Shop project" id="hydro-shop-card">
+                        <span class="project-header">
+                            <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/Hydro_Shop.png"
+                                width="56" height="56" alt="">
+                            <span>
+                                <span class="project-name">Hydro Shop</span>
+                                <span class="project-role">Co-owner</span>
+                            </span>
+                        </span>
+                        <span class="project-summary">I built and managed Hydro Shop's technical ecosystem, from its
+                            Discord bot and private software to server configuration, database integrations, and system
+                            security.</span>
+                        <span class="project-card-link">View project <svg class="forward-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path></svg></span>
+                    </button>
+                    <button class="project-card" type="button" aria-controls="nexus-shop-detail"
+                        aria-label="View Nexus Shop project" id="nexus-shop-card">
+                        <span class="project-header">
+                            <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/NexusShop.gif"
+                                width="56" height="56" alt="">
+                            <span>
+                                <span class="project-name">Nexus Shop</span>
+                                <span class="project-role">Owner</span>
+                            </span>
+                        </span>
+                        <span class="project-summary">I built and managed Nexus Shop's technical ecosystem, from its
+                            Discord bot and private software to server configuration, database integrations, and system
+                            security.</span>
+                        <span class="project-card-link">View project <svg class="forward-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path></svg></span>
+                    </button>
+                    <button class="project-card" type="button" aria-controls="zenith-detail"
+                        aria-label="View Zenith project" id="zenith-card">
+                        <span class="project-header">
+                            <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/Zenith.avif" width="56"
+                                height="56" alt="">
+                            <span>
+                                <span class="project-name">Zenith</span>
+                                <span class="project-role">Owner</span>
+                            </span>
+                        </span>
+                        <span class="project-summary">A FiveM project featuring spoofer and cleaner tools, developed in
+                            Batch and Python in collaboration with the owners of Hydro Shop.</span>
+                        <span class="project-card-link">View project <svg class="forward-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path></svg></span>
+                    </button>
+                    <button class="project-card" type="button" aria-controls="security-technology-detail"
+                        aria-label="View Security Technology project" id="security-technology-card">
+                        <span class="project-header">
+                            <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/Logo.webp" width="56"
+                                height="56" alt="">
+                            <span>
+                                <span class="project-name">Security Technology</span>
+                                <span class="project-role">Owner</span>
+                            </span>
+                        </span>
+                        <span class="project-summary">A Discord security bot I developed with server backups, anti-nuke
+                            and anti-spam systems, attack detection, and authenticator app and CAPTCHA verification,
+                            backed by MongoDB.</span>
+                        <span class="project-card-link">View project <svg class="forward-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path></svg></span>
+                    </button>
                 </div>
-              </div>
-              <div class="gallery-caption">
-                <h3>Hydro Shop</h3>
-                <p>Hydro Shop Feedback</p>
-              </div>
+            </div>
+            <article id="hydro-shop-detail" class="project-detail" aria-labelledby="hydro-shop-title" hidden>
+                <button type="button" class="project-back" id="projects-back"><svg class="back-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"></path></svg> All projects</button>
+                <header class="project-header">
+                    <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/Hydro_Shop.png" width="64"
+                        height="64" alt="Hydro Shop logo">
+                    <div>
+                        <h1 id="hydro-shop-title" tabindex="-1">Hydro Shop</h1>
+                        <p class="project-role">Role: Co-owner</p>
+                    </div>
+                </header>
+                <p class="project-description">As a co-owner of Hydro Shop, I built and managed its technical ecosystem,
+                    from the Discord bot and private software to the server infrastructure, database integrations, and
+                    security of the overall system.</p>
+                <nav class="project-links" aria-label="Hydro Shop links">
+                    <a href="https://hydroshop.xyz/" target="_blank" rel="noopener noreferrer"><img src="Assets/icons/globe.svg" width="18" height="18" alt="">Website</a>
+                    <a href="https://discord.com/invite/hydroshop" target="_blank" rel="noopener noreferrer"><img src="Assets/icons/discord.svg" width="18" height="18" alt="">Discord</a>
+                </nav>
+                <section class="project-contributions" aria-labelledby="hydro-work-title">
+                    <h2 id="hydro-work-title">My work</h2>
+                    <ul>
+                        <li>Discord bot development</li>
+                        <li>System cybersecurity</li>
+                        <li>Server setup and configuration</li>
+                        <li>Database connections and integration</li>
+                        <li>Development of private Hydro Shop software</li>
+                        <li>Development and management of the overall Hydro Shop system</li>
+                    </ul>
+                </section>
+                <section class="project-gallery" aria-labelledby="hydro-gallery-title">
+                    <h2 id="hydro-gallery-title">Gallery</h2>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge Hydro Shop home image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/hydro-shop-home.png" alt="Hydro Shop home"
+                            loading="lazy">
+                    </button>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge second Hydro Shop image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/Aggiungi_un_titolo.webp"
+                            alt="Hydro Shop project image" loading="lazy">
+                    </button>
+                    <video controls playsinline preload="metadata" aria-label="Hydro Shop project video">
+                        <source src="Assets/Projects_Assets/Projects_Assets/Hydro_Shop.mp4" type="video/mp4">
+                        Your browser does not support this video. <a
+                            href="Assets/Projects_Assets/Projects_Assets/Hydro_Shop.mp4">Download the video</a>.
+                    </video>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge Hydro Shop second home image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/hydro-shop-home2.png"
+                            alt="Hydro Shop home, second view" loading="lazy">
+                    </button>
+                    <video controls playsinline preload="metadata" aria-label="Hydro Shop Voices video">
+                        <source src="Assets/Projects_Assets/Projects_Assets/Voices.mp4" type="video/mp4">
+                        Your browser does not support this video. <a
+                            href="Assets/Projects_Assets/Projects_Assets/Voices.mp4">Download the video</a>.
+                    </video>
+                </section>
             </article>
-
-            <article class="gallery-card" data-project-gallery="security-technology">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/security_Technology.png" data-lightbox-title="Security Technology" data-lightbox-description="Main control panel">
-                <img src="assets/Projects Gallery/security_Technology.png" alt="Security Technology">
-              </button>
-              <div class="gallery-caption">
-                <h3>Security Technology</h3>
-                <p>Main control panel</p>
-              </div>
+            <article id="nexus-shop-detail" class="project-detail" aria-labelledby="nexus-shop-title" hidden>
+                <button type="button" class="project-back"><svg class="back-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"></path></svg> All
+                    projects</button>
+                <header class="project-header">
+                    <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/NexusShop.gif" width="64"
+                        height="64" alt="Nexus Shop logo">
+                    <div>
+                        <h1 id="nexus-shop-title" tabindex="-1">Nexus Shop</h1>
+                        <p class="project-role">Role: Owner</p>
+                    </div>
+                </header>
+                <p class="project-description">As the owner of Nexus Shop, I built and managed its technical ecosystem,
+                    from the Discord bot and private software to the server infrastructure, database integrations, and
+                    security of the overall system.</p>
+                <section class="project-contributions" aria-labelledby="nexus-work-title">
+                    <h2 id="nexus-work-title">My work</h2>
+                    <ul>
+                        <li>Discord bot development</li>
+                        <li>System cybersecurity</li>
+                        <li>Server setup and configuration</li>
+                        <li>Database connections and integration</li>
+                        <li>Development of private Nexus Shop software</li>
+                        <li>Development and management of the overall Nexus Shop system</li>
+                    </ul>
+                </section>
+                <section class="project-gallery" aria-labelledby="nexus-gallery-title">
+                    <h2 id="nexus-gallery-title">Gallery</h2>
+                    <video controls playsinline preload="metadata" aria-label="Nexus Shop project video">
+                        <source src="Assets/Projects_Assets/Projects_Assets/Nexus_Shop.mp4" type="video/mp4">
+                        Your browser does not support this video. <a
+                            href="Assets/Projects_Assets/Projects_Assets/Nexus_Shop.mp4">Download the video</a>.
+                    </video>
+                </section>
             </article>
-
-            <article class="gallery-card" data-project-gallery="nexus-menu">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/NexusMenuPanel.webp" data-lightbox-title="Nexus Menu" data-lightbox-description="Nexus Menu GUI">
-                <img src="assets/Projects Gallery/NexusMenuPanel.webp" alt="Nexus Menu panel">
-              </button>
-              <div class="gallery-caption">
-                <h3>Nexus Menu</h3>
-                <p>Nexus Menu GUI</p>
-              </div>
+            <article id="zenith-detail" class="project-detail" aria-labelledby="zenith-title" hidden>
+                <button type="button" class="project-back"><svg class="back-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"></path></svg> All
+                    projects</button>
+                <header class="project-header">
+                    <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/Zenith.avif" width="64"
+                        height="64" alt="Zenith logo">
+                    <div>
+                        <h1 id="zenith-title" tabindex="-1">Zenith</h1>
+                        <p class="project-role">Role: Owner</p>
+                    </div>
+                </header>
+                <p class="project-description">Zenith is a FiveM project focused on spoofer and cleaner tools. As its
+                    owner, I developed the project in Batch and Python in collaboration with the owners of Hydro Shop.
+                </p>
+                <section class="project-contributions" aria-labelledby="zenith-work-title">
+                    <h2 id="zenith-work-title">My work</h2>
+                    <ul>
+                        <li>Project ownership</li>
+                        <li>Spoofer and cleaner tool development for FiveM</li>
+                        <li>Batch and Python development</li>
+                        <li>Collaboration with the owners of Hydro Shop</li>
+                    </ul>
+                </section>
+                <section class="project-gallery" aria-labelledby="zenith-gallery-title">
+                    <h2 id="zenith-gallery-title">Gallery</h2>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge Zenith project image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/zenith.png" alt="Zenith project"
+                            loading="lazy">
+                    </button>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge Zenith Spoofer image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/ZenithSpoofer.png" alt="Zenith Spoofer" loading="lazy">
+                    </button>
+                    <video controls playsinline preload="metadata"
+                        src="Assets/Projects_Assets/Projects_Assets/Tutorial_Zenith_Spoofer.mov"
+                        aria-label="Zenith Cleaner and Spoofer preview">
+                        Your browser does not support this video. <a href="Assets/Projects_Assets/Projects_Assets/Tutorial_Zenith_Spoofer.mov">Download the video</a>.
+                    </video>
+                </section>
             </article>
-
-
-            <article class="gallery-card" data-project-gallery="zenith-project">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/zenith.png" data-lightbox-title="Zenith Project" data-lightbox-description="Developed Code & Owner">
-                <img src="assets/Projects Gallery/zenith.png" alt="Zenith Project">
-              </button>
-              <div class="gallery-caption">
-                <h3>Zenith Project</h3>
-                <p>Developed Code & Owner</p>
-              </div>
+            <article id="security-technology-detail" class="project-detail" aria-labelledby="security-technology-title"
+                hidden>
+                <button type="button" class="project-back"><svg class="back-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"></path></svg> All
+                    projects</button>
+                <header class="project-header">
+                    <img class="project-logo" src="Assets/Projects_Assets/Projects_Logos/Logo.webp" width="64"
+                        height="64" alt="Security Technology logo">
+                    <div>
+                        <h1 id="security-technology-title" tabindex="-1">Security Technology</h1>
+                        <p class="project-role">Role: Owner</p>
+                    </div>
+                </header>
+                <p class="project-description">Originally named Security.Net, the project was later renamed Security
+                    Technology. I created and owned this Discord security bot, combining server backups, anti-nuke and
+                    anti-spam protection, attack detection, and user verification with authenticator apps and CAPTCHA. I
+                    integrated MongoDB to support efficient data access for its server protection and verification
+                    features.</p>
+                <p class="project-description">Previously listed on top.gg.</p>
+                <section class="project-contributions" aria-labelledby="security-technology-work-title">
+                    <h2 id="security-technology-work-title">My work</h2>
+                    <ul>
+                        <li>Discord security bot development and project ownership</li>
+                        <li>Server backup and recovery system</li>
+                        <li>Anti-nuke and anti-spam protection</li>
+                        <li>Attack detection for Discord servers</li>
+                        <li>User verification with authenticator apps and CAPTCHA</li>
+                        <li>MongoDB integration for efficient data access</li>
+                    </ul>
+                </section>
+                <section class="project-gallery" aria-labelledby="security-technology-gallery-title">
+                    <h2 id="security-technology-gallery-title">Gallery</h2>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge first Security Technology project image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/Security_Technology.webp"
+                            alt="Security Technology project, first view" loading="lazy">
+                    </button>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge second Security Technology project image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/security_Technology.png"
+                            alt="Security Technology project, second view" loading="lazy">
+                    </button>
+                    <button class="gallery-item" type="button" aria-haspopup="dialog" aria-controls="gallery-viewer"
+                        aria-label="Enlarge Security Technology user verification image">
+                        <img src="Assets/Projects_Assets/Projects_Assets/security.net_verification.webp"
+                            alt="Discord user verification completion screen" loading="lazy">
+                    </button>
+                </section>
             </article>
-
-            <article class="gallery-card" data-project-gallery="hydro-shop">
-              <div class="gallery-media">
-                <video muted playsinline preload="auto" disablepictureinpicture data-force-muted>
-                  <source src="assets/Projects Gallery/Hydro_Shop.mp4" type="video/mp4">
-                </video>
-                <div class="video-controls">
-                  <button class="video-toggle" type="button" aria-label="Play video" title="Play">
-                    <img src="assets/icons/play-fill.svg" alt="">
-                  </button>
-                  <button class="video-fullscreen" type="button" aria-label="Fullscreen video" title="Fullscreen">
-                    <img src="assets/icons/fullscreen.svg" alt="">
-                  </button>
-                </div>
-              </div>
-              <div class="gallery-caption">
-                <h3>Hydro Shop</h3>
-                <p>Hydro Shop Feedback</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="security-net">
-              <button class="gallery-media gallery-media-button" type="button" data-lightbox-src="assets/Projects Gallery/security.net_verification.webp" data-lightbox-title="Security.Net" data-lightbox-description="Security.Net Verification">
-                <img src="assets/Projects Gallery/security.net_verification.webp" alt="Security.Net verification">
-              </button>
-              <div class="gallery-caption">
-                <h3>Security.Net</h3>
-                <p>Security.Net Verification</p>
-              </div>
-            </article>
-
-            <article class="gallery-card" data-project-gallery="nexus-shop">
-              <div class="gallery-media">
-                <video muted playsinline preload="auto" disablepictureinpicture data-force-muted>
-                  <source src="assets/Projects Gallery/Nexus_Shop.mp4" type="video/mp4">
-                </video>
-                <div class="video-controls">
-                  <button class="video-toggle" type="button" aria-label="Play video" title="Play">
-                    <img src="assets/icons/play-fill.svg" alt="">
-                  </button>
-                  <button class="video-fullscreen" type="button" aria-label="Fullscreen video" title="Fullscreen">
-                    <img src="assets/icons/fullscreen.svg" alt="">
-                  </button>
-                </div>
-              </div>
-              <div class="gallery-caption">
-                <h3>Nexus Shop</h3>
-                <p>Nexus Shop Feedback</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="gallery-pagination" aria-label="Gallery pages"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" data-panel="privacy">
-      <div class="privacy-content">
-        <div class="privacy-grid">
-          <article class="privacy-card">
-            <h2>Data Protection</h2>
-            <p>
-              This site does not collect personal data without your consent
-              and does not share information with third parties.
-            </p>
-          </article>
-
-          <article class="privacy-card">
-            <h2>Terms and Conditions</h2>
-            <p>
-              Copying, modifying, or redistributing texts, images, logos,
-              projects, or code without written permission is prohibited.
-            </p>
-            <p>
-              By using this site, you accept these terms.
-            </p>
-          </article>
-
-          <article class="privacy-card">
-            <h2>Copyright</h2>
-            <p>&copy; 2026 Elfat. All rights reserved.</p>
-            <a href="//www.dmca.com/Protection/Status.aspx?ID=60a9451b-92b9-4db6-876b-f3b555731832" title="DMCA.com Protection Status" class="dmca-badge">
-              <img src="https://images.dmca.com/Badges/dmca_protected_8_120.png?ID=60a9451b-92b9-4db6-876b-f3b555731832" alt="DMCA.com Protection Status">
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="lightbox" id="galleryLightbox" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
-    <img src="" alt="" class="lightbox-image">
-    <div class="lightbox-info">
-      <h2></h2>
-      <p></p>
-    </div>
-  </div>
-
-  <div class="project-modal" id="projectModal" aria-hidden="true">
-    <div class="project-modal-card" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
-      <button class="project-modal-close" type="button" aria-label="Close project details"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true" class="bi bi-x-lg" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg></button>
-      <div class="project-modal-head">
-        <img src="" alt="" class="project-modal-logo">
-        <div>
-          <h2 id="projectModalTitle"></h2>
-          <p class="project-modal-role"></p>
-        </div>
-      </div>
-      <p class="project-modal-description"></p>
-      <div class="project-modal-tags"></div>
-    </div>
-  </div>
-
-  <script src="script.js?v=music-auto-2"></script>
-  <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+        </section>
+        <section class="lab" id="lab" aria-label="Lab" hidden></section>
+        <section class="privacy" id="privacy" aria-labelledby="privacy-title" hidden>
+            <h1 id="privacy-title">Privacy</h1>
+            <section class="privacy-section" aria-labelledby="data-protection-title">
+                <h2 id="data-protection-title">Data Protection</h2>
+                <p>This site does not collect personal data without your consent and does not share information with
+                    third parties.</p>
+            </section>
+            <section class="privacy-section" aria-labelledby="terms-title">
+                <h2 id="terms-title">Terms and Conditions</h2>
+                <p>Copying, modifying, or redistributing texts, images, logos, projects, or code without written
+                    permission is prohibited.</p>
+                <p>By using this site, you accept these terms.</p>
+            </section>
+            <section class="privacy-section" aria-labelledby="copyright-title">
+                <h2 id="copyright-title">Copyright</h2>
+                <p>&copy; 2026 Elfat. All rights reserved.</p>
+            </section>
+        </section>
+    </main>
+    <dialog class="gallery-viewer" id="gallery-viewer" aria-label="Project image viewer">
+        <button class="gallery-close" type="button" aria-label="Close image">X</button>
+        <img id="gallery-full-image" alt="">
+    </dialog>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <button type="button" id="myself-button" aria-controls="myself" aria-current="page"
+            data-section="myself">MySelf</button>
+        <button type="button" aria-controls="about" data-section="about">About</button>
+        <button type="button" aria-controls="projects" data-section="projects">Projects</button>
+        <button type="button" aria-controls="lab" data-section="lab">Lab</button>
+        <button type="button" aria-controls="privacy" data-section="privacy">Privacy</button>
+    </nav>
+    <footer class="site-footer">Made with <span class="footer-heart" role="img" aria-label="love">&#9829;&#65039;</span> <span class="footer-credit">by Elfat</span></footer>
 </body>
+
 </html>

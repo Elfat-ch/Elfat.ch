@@ -1,0 +1,332 @@
+.lab-category + .lab-category {
+    margin-top: 32px;
+}
+
+.lab-category h2 {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+}
+
+.lab-card {
+    width: 100%;
+    max-width: 346px;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    background: #151515;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lab-card:hover {
+    border-color: #505050;
+}
+
+.lab-card:focus-visible,
+.lab-copy-button:focus-visible,
+.lab-repository-link:focus-visible,
+.lab-content a:focus-visible,
+.lab-code-block pre:focus-visible {
+    outline: 1px solid #929296;
+    outline-offset: 4px;
+}
+
+.lab-card-header,
+.lab-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.lab-card-title {
+    font-size: 18px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.lab-github-icon,
+.lab-repo-icon,
+.lab-app-icon {
+    display: block;
+    flex-shrink: 0;
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.lab-summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    margin-top: 20px;
+    color: #929296;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.lab-detail-header > div {
+    min-width: 0;
+}
+
+.lab-detail-header h1 {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.lab-repository-link {
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: #ededee;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.lab-repository-link:not([hidden]) {
+    display: inline-flex;
+}
+
+.lab-repository-link:hover {
+    text-decoration: underline;
+}
+
+.lab-content {
+    margin-top: 28px;
+    overflow-wrap: anywhere;
+}
+
+.lab-content h2,
+.lab-content h3,
+.lab-content h4 {
+    margin: 28px 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.lab-content > :first-child {
+    margin-top: 0;
+}
+
+.lab-content p,
+.lab-content ul {
+    margin: 0 0 16px;
+    color: #929296;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.lab-content a {
+    color: #c7c7d0;
+    text-underline-offset: 3px;
+}
+
+.lab-image {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.lab-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #292929;
+    border-radius: 8px;
+}
+
+.lab-code-block {
+    min-width: 0;
+    margin: 24px 0;
+    overflow: hidden;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    background: #151515;
+}
+
+.lab-code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 10px;
+    border-bottom: 1px solid #292929;
+    color: #929296;
+    font-size: 11px;
+}
+
+.lab-copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 24px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #b2b2b8;
+    cursor: pointer;
+}
+
+.lab-copy-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.lab-copy-button:hover {
+    color: #ededee;
+}
+
+.lab-code-block pre {
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    max-height: 480px;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    tab-size: 4;
+    font: 13px / 1.7 Consolas, "Courier New", monospace;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.lab-line-numbers {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    padding-right: 12px;
+    border-right: 1px solid #292929;
+    background: #151515;
+    box-shadow: -16px 0 0 #151515;
+    color: #66666e;
+    font: inherit;
+    text-align: right;
+    user-select: none;
+    pointer-events: none;
+}
+
+.lab-code-block pre code {
+    display: block;
+    min-width: max-content;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+}
+
+/* Palette Batch ispirata a Dark+ di Visual Studio Code. */
+.lab-code-block code.language-batch { color: #d4d4d4; }
+.language-batch .hljs-built_in,
+.language-batch .hljs-literal { color: #569cd6; }
+.language-batch .hljs-keyword { color: #c586c0; }
+.language-batch .hljs-string { color: #ce9178; }
+.language-batch .hljs-variable,
+.language-batch .hljs-attr { color: #9cdcfe; }
+.language-batch .hljs-type { color: #4ec9b0; }
+.language-batch .hljs-number { color: #b5cea8; }
+.language-batch .hljs-comment { color: #6a9955; }
+.language-batch .hljs-symbol { color: #dcdcaa; }
+.language-batch .hljs-operator { color: #d4d4d4; }
+.language-batch .hljs-meta { color: #808080; }
+.language-batch .hljs-char.escape_ { color: #d7ba7d; }
+
+.lab-copy-status {
+    color: #929296;
+    font-size: 12px;
+}
+
+
+.lab-card {
+    display: block;
+    text-decoration: none;
+}
+
+.lab-downloads {
+    margin: 24px 0;
+}
+
+.lab-download {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    background: #191919;
+    color: #ededee;
+    font-size: 13px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.lab-content .lab-download {
+    color: #ededee;
+}
+
+.lab-download:hover {
+    border-color: #666;
+}
+
+.lab-download:focus-visible {
+    outline: 1px solid #929296;
+    outline-offset: 3px;
+}
+
+.lab-source-files {
+    margin-top: 28px;
+}
+
+.lab-source-file {
+    margin: 24px 0;
+}
+
+.lab-source-file h3 {
+    margin: 0 0 12px;
+    color: #c7c7d0;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.lab-source-body {
+    min-width: 0;
+}
+
+.lab-source-file .lab-code-block {
+    margin: 0;
+}
+
+.lab-content .lab-source-status {
+    margin: 0;
+    font-size: 12px;
+}
+
+.lab-content .lab-support-notice {
+    padding: 10px 14px;
+    border-left: 2px solid #626268;
+    border-radius: 0 6px 6px 0;
+    background: #191919;
+    color: #c7c7d0;
+}
+
+.lab-video {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    height: auto;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    background: #0d0d0d;
+    object-fit: contain;
+}

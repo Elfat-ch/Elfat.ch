@@ -697,7 +697,8 @@ body.gallery-open {
 }
 
 @media (max-width: 640px) {
-    .project-detail .project-back {
+    .project-detail .project-back,
+    #lab-detail .project-back {
         position: absolute;
         top: max(16px, env(safe-area-inset-top));
         left: max(16px, env(safe-area-inset-left));
